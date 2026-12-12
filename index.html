@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Маджонг">
-<meta name="description" content="Нефритовый маджонг: пасьянс с семью раскладками, обучением, музыкой и сохранением партии.">
+<meta name="description" content="Нефритовый маджонг: сюжетный пасьянс, где каждый уровень достраивает дом и городок семьи. 24 уровня, редактор своих раскладок, музыка и сохранение партии.">
 <title>Нефритовый маджонг</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@700;900&family=Playfair+Display:wght@700;800&display=swap">
 <style>
@@ -74,11 +74,71 @@ body{
 .icon-btn .fs-out{display:none}
 .icon-btn[data-on="1"] .fs-in{display:none}
 .icon-btn[data-on="1"] .fs-out{display:inline}
-.slot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;text-align:left;margin:0 0 6px;padding:10px 12px;border-radius:14px;background:rgba(4,22,17,.6);border:1px solid var(--line)}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;text-align:left;margin:14px 0 6px;padding:10px 12px;border-radius:14px;background:rgba(4,22,17,.6);border:1px solid var(--line)}
 .slot b{display:block;font:700 15px/1.2 var(--font-display);color:var(--gold-soft)}
 .slot small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .slot-btns{display:flex;gap:8px;flex-wrap:wrap}
 .pill:disabled{opacity:.4;cursor:default}
+.tabs{display:flex;gap:4px;margin:12px 0 4px;padding:4px;border-radius:999px;background:rgba(4,22,17,.7);border:1px solid var(--line)}
+.tab{flex:1;min-width:0;min-height:38px;padding:0 4px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 13px/1 var(--font-body);cursor:pointer}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#f3d27d,#d6a840);color:#2a1d05}
+.tab:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:8px 0 12px}
+.chap{grid-column:1/-1;margin:8px 0 0;text-align:left;color:var(--gold-soft);font:700 14px/1.2 var(--font-display)}
+.lvl{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:10px 10px 9px;min-width:0;border-radius:14px;cursor:pointer;background:rgba(4,22,17,.6);border:1px solid var(--line);color:var(--paper);font:inherit}
+.lvl:hover:not(:disabled){border-color:var(--gold)}
+.lvl:disabled{opacity:.42;cursor:default}
+.lvl-n{font:800 21px/1 var(--font-display);color:var(--gold)}
+.lvl b{font:700 14px/1.2 var(--font-display);color:var(--gold-soft)}
+.lvl small{color:var(--muted);font-size:11.5px}
+.lvl-next{border-color:var(--gold);box-shadow:0 0 0 1px rgba(227,187,95,.55)}
+.stars{letter-spacing:.1em;font-size:14px;color:var(--gold);line-height:1;margin:0}
+.stars i{font-style:normal;color:rgba(145,182,164,.38)}
+.scene{display:block;width:100%;height:auto;margin:10px 0 0;border-radius:14px;border:1px solid var(--line)}
+.pop{animation:pop .9s ease-out both;filter:drop-shadow(0 0 6px rgba(255,226,122,.95))}
+@keyframes pop{0%{opacity:0;transform:translateY(-16px)}60%{opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.prog{height:8px;margin-top:10px;border-radius:99px;background:rgba(4,22,17,.8);border:1px solid var(--line);overflow:hidden}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,#e3bb5f,#f5e2a8)}
+.city-say{margin:6px 0 12px;padding:10px 12px;text-align:left;border-radius:14px;background:rgba(4,22,17,.6);border:1px solid var(--line)}
+.swatches{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px rgba(0,0,0,.4);cursor:pointer}
+.sw[aria-pressed="true"]{border-color:var(--gold-soft)}
+.cust{display:grid;gap:8px;margin:12px 0;text-align:left}
+.cust-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:rgba(4,22,17,.6);border:1px solid var(--line)}
+.cust-row b{display:block;font:700 16px/1.2 var(--font-display);color:var(--gold-soft)}
+.cust-row small{display:block;color:var(--muted);font-size:12px}
+.cust-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pill.small{padding:7px 12px;min-height:34px;font-size:13px}
+.hint{color:var(--muted);margin:12px 0}
+.field{display:block;width:100%;padding:10px 12px;border-radius:12px;background:rgba(4,22,17,.7);border:1px solid var(--line);color:var(--paper);font:inherit;text-align:left}
+.field:focus-visible{outline:2px solid var(--gold-soft);outline-offset:1px}
+textarea.field{min-height:64px;resize:vertical;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.ed-layers{display:flex;gap:6px;margin:12px 0 8px;flex-wrap:wrap;justify-content:center}
+.ed-layer{min-width:44px;min-height:38px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(4,22,17,.6);color:var(--gold-soft);font:600 13px/1.1 var(--font-body);cursor:pointer}
+.ed-layer[aria-pressed="true"]{background:linear-gradient(180deg,#f3d27d,#d6a840);color:#2a1d05;border-color:transparent}
+.ed-layer:disabled{opacity:.38;cursor:default}
+.ed-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0 8px;padding:8px;border-radius:14px;background:radial-gradient(90% 85% at 50% 42%,var(--felt-hi),var(--felt-lo));border:1px solid var(--line)}
+.ed-cell{aspect-ratio:1/1.3;min-width:0;padding:0;border-radius:5px;border:1px solid rgba(0,0,0,.35);background:rgba(3,22,16,.35);color:#2a1d05;font:700 12px/1 var(--font-body);cursor:pointer;touch-action:manipulation}
+.ed-cell.under{background:rgba(234,223,189,.32);color:rgba(244,236,212,.9)}
+.ed-cell.on{background:linear-gradient(160deg,#fffcf1,#eadfbd);box-shadow:0 2px 0 #0f4a38,0 0 0 1px rgba(227,187,95,.6)}
+.ed-cell:disabled{opacity:.3;cursor:default}
+.ed-status{margin:0 0 10px;font-weight:600;color:var(--paper)}
+.ed-status.bad{color:#ffb4a8}
+.ed-status.ok{color:#9be59b}
+.hello{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:radial-gradient(90% 70% at 50% 35%,#14503c 0%,#06191a 75%);transition:opacity .5s ease,visibility .5s}
+.hello.out{opacity:0;visibility:hidden;pointer-events:none}
+.hello-card{text-align:center;max-width:420px;display:grid;gap:14px;justify-items:center}
+.hello-card .seal.big{margin:0}
+.hello-card h2{margin:0;font:800 clamp(34px,11vw,56px)/1.05 var(--font-display);color:var(--gold-soft);text-wrap:balance}
+.hello-card p{margin:0;color:var(--paper);opacity:.85;font-size:16px}
+.hello-card>*{animation:rise .7s both ease-out}
+.hello-card>:nth-child(2){animation-delay:.12s}
+.hello-card>:nth-child(3){animation-delay:.24s}
+.hello-card>:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.hello-card>*{animation:none}.hello{transition:none}}
+
 @media (max-width:620px){
   .top{grid-template-columns:1fr auto}
   .stats{grid-column:1/-1;order:3}
@@ -250,6 +310,14 @@ html{background:#06191a}
 <div class="scrim" id="scrim" hidden>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
 </div>
+<div class="hello" id="hello" role="dialog" aria-modal="true" aria-labelledby="hello-title">
+  <div class="hello-card">
+    <span class="seal big" aria-hidden="true">麻</span>
+    <h2 id="hello-title">Привет, семья!</h2>
+    <p id="hello-sub">Построим наш городок вместе?</p>
+    <button class="pill" id="hello-go" type="button">Играть</button>
+  </div>
+</div>
 <span class="sr" id="live" aria-live="polite"></span>
 
 <script>
@@ -288,9 +356,56 @@ var LAYOUTS={
     ['.......','.......','...X...','..XXX..','...X...','..XXX..','...X...','.......','.......'],
     ['.......','.......','.......','...X...','...X...','...X...','.......','.......','.......']
   ]},
+  heart:{name:'Сердце',note:'Для всей семьи',map:[
+    ['.XXX...XXX.','XXXXX.XXXXX','XXXXXXXXXXX','XXXXXXXXXXX','.XXXXXXXXX.','..XXXXXXX..','...XXXXX...','....XXX....','.....X.....'],
+    ['...........','...........','..XXX.XXX..','..XXXXXXX..','...XXXXX...','....XXX....','...........','...........','...........']
+  ]},
+  house:{name:'Дом',note:'Крыша, стены и труба',map:[
+    ['....X....','...XXX...','..XXXXX..','.XXXXXXX.','XXXXXXXXX','.XXXXXXX.','.XXX.XXX.','.XXX.XXX.'],
+    ['.........','.........','...XXX...','..XXXXX..','..XXXXX..','..XXXXX..','.........','.........'],
+    ['.........','.........','.........','...XXX...','...XXX...','.........','.........','.........']
+  ]},
+  diamond:{name:'Ромб',note:'Высокая вершина',map:[
+    ['.....X.....','....XXX....','...XXXXX...','..XXXXXXX..','.XXXXXXXXX.','XXXXXXXXXXX','.XXXXXXXXX.','..XXXXXXX..','...XXXXX...','....XXX....','.....X.....'],
+    ['...........','...........','...........','....XXX....','...XXXXX...','..XXXXXXX..','...XXXXX...','....XXX....','...........','...........','...........'],
+    ['...........','...........','...........','...........','....XXX....','...XXXXX...','....XXX....','...........','...........','...........','...........'],
+    ['...........','...........','...........','...........','...........','....XXX....','...........','...........','...........','...........','...........']
+  ]},
+  towers:{name:'Башни',note:'Четыре башни и мост',map:[
+    ['XXX......XXX','XXX.XXXX.XXX','XXXXXXXXXXXX','XXXXXXXXXXXX','XXX.XXXX.XXX','XXX......XXX'],
+    ['XX........XX','XX........XX','..XXXXXXXX..','..XXXXXXXX..','XX........XX','XX........XX'],
+    ['X..........X','X..........X','....XXXX....','....XXXX....','X..........X','X..........X'],
+    ['............','............','.....XX.....','.....XX.....','............','............']
+  ]},
   tutorial:{name:'Обучение',hidden:true,map:[['XXXX','XXXX'],['.XX.','....']]}
 };
-var ORDER=['small','classic','grand','fortress','cross','butterfly','pagoda'];
+var ORDER=['small','classic','grand','fortress','cross','butterfly','pagoda','heart','house','diamond','towers'];
+var LEVELS=[
+  {layout:'small',types:6,who:'Папа',say:'Участок пустой. Начнём с фундамента!'},
+  {layout:'small',types:10,who:'Мама',say:'Теперь стены. Хочу светлую кухню.'},
+  {layout:'small',types:16,who:'Бабушка',say:'Без крыши дождь нам не друг. Выберите цвет!'},
+  {layout:'pagoda',types:12,who:'Ваня',say:'А как мы войдём? Нужна дверь!'},
+  {layout:'house',types:14,who:'Мама',say:'Чтобы дом наполнился светом, нужны окна.'},
+  {layout:'pagoda',types:20,who:'Папа',say:'Зимой не обойтись без печки. Поставим трубу.'},
+  {layout:'classic',types:16,who:'Ваня',say:'Хочу дорожку от двери до калитки!'},
+  {layout:'heart',types:18,who:'Бабушка',say:'Хороший забор, добрые соседи.'},
+  {layout:'house',types:26,who:'Мама',say:'Весной тут будут цветы. Посадим?'},
+  {layout:'diamond',types:20,who:'Папа',say:'Старое дерево даст тень летом и яблоки осенью.'},
+  {layout:'heart',types:26,who:'Ваня',say:'Качели! Качели! Пожалуйста!'},
+  {layout:'cross',types:22,who:'Пёс Бублик',say:'Гав! (Это значит: мне нужна будка.)'},
+  {layout:'classic',types:26,who:'Папа',say:'Пора проложить дорогу в город.'},
+  {layout:'butterfly',types:24,who:'Мама',say:'Вечером на улице должно быть светло.'},
+  {layout:'towers',types:22,who:'Бабушка',say:'Откроем булочную. Запах хлеба на всю улицу!'},
+  {layout:'diamond',types:30,who:'Ваня',say:'А где я буду учиться? Нужна школа!'},
+  {layout:'fortress',types:28,who:'Папа',say:'Чтобы ездить на работу, нужна остановка.'},
+  {layout:'cross',types:34,who:'Мама',say:'Семейная машина для поездок. Выберите цвет!'},
+  {layout:'classic',types:34,who:'Бабушка',say:'На площади нужен фонтан. Дети будут рады.'},
+  {layout:'butterfly',types:34,who:'Папа',say:'Городу нужна ратуша с часами.'},
+  {layout:'towers',types:34,who:'Мама',say:'Зелёные кусты украсят площадь.'},
+  {layout:'fortress',types:34,who:'Ваня',say:'Скоро праздник! Повесим флажки!'},
+  {layout:'grand',types:30,who:'Бабушка',say:'Присесть у фонтана, что может быть лучше?'},
+  {layout:'grand',types:34,who:'Вся семья',say:'Городок почти готов. Устроим праздничный салют!'}
+];
 var TYPE_COUNT=34; /* 9 кругов, 9 бамбука, 9 знаков, 4 ветра, 3 дракона */
 
 /* ---------- game logic ---------- */
@@ -356,6 +471,7 @@ var fx=[],parts=[],shakes=new Map();
 var W=0,H=0,dpr=1,UX=0,UY=0,TW=0,TH=0,D=0,SH=0,OX=0,OY=0,LIFT=0;
 var sprites=[],dimmed=[];
 var tut=null,noticeTimer=0;
+var mode={level:0},menuTab='city',ed=null,delPending=null;
 
 /* ---------- storage ---------- */
 var prefs={music:true,sfx:true,tutorialDone:false};
@@ -367,11 +483,16 @@ function loadPrefs(){
   }}catch(e){}
 }
 function savePrefs(){try{localStorage.setItem('jade-mahjong-prefs',JSON.stringify(prefs))}catch(e){}}
+function loadCamp(){
+  try{var v=JSON.parse(localStorage.getItem('jade-mahjong-camp')||'null');if(v&&typeof v==='object')return v}catch(e){}
+  return {};
+}
+function saveCamp(c){try{localStorage.setItem('jade-mahjong-camp',JSON.stringify(c))}catch(e){}}
 function getBest(id){try{var v=localStorage.getItem('jade-mahjong-best-'+id);return v==null?null:Number(v)}catch(e){return null}}
 function setBest(id,v){try{localStorage.setItem('jade-mahjong-best-'+id,String(v))}catch(e){}}
 function serialize(){
   function pk(p){return [p.x,p.y,p.z,p.t]}
-  return {v:1,layout:cur,tiles:order.map(pk),hist:history.map(function(h){return [pk(h[0]),pk(h[1])]}),time:Math.round(elapsed()),started:started};
+  return {v:1,layout:cur,tiles:order.map(pk),hist:history.map(function(h){return [pk(h[0]),pk(h[1])]}),time:Math.round(elapsed()),started:started,lv:mode.level};
 }
 function saveGame(){
   if(tut||finished||!tiles.size)return;
@@ -394,7 +515,7 @@ function restoreData(d){
     if(!m.size)throw 0;
     for(var t in cnt)if(cnt[t]%2)throw 0;
     var hist=(d.hist||[]).map(function(h){var a=mk(h[0]),b=mk(h[1]);if(m.has(a.k)||m.has(b.k)||a.t!==b.t)throw 0;return [a,b]});
-    cur=d.layout;tiles=m;history=hist;
+    cur=d.layout;tiles=m;history=hist;mode={level:(d.lv>=1&&d.lv<=LEVELS.length)?d.lv:0};
     sel=null;hover=null;hint=null;finished=false;spot=[];
     started=!!d.started;acc=Math.max(0,Number(d.time)||0);running=false;
     fx=[];parts=[];shakes.clear();
@@ -795,7 +916,7 @@ function hud(){
   var mv=findMoves().length;
   $('#s-left').textContent=tiles.size;
   $('#s-moves').textContent=mv;
-  $('#sub').textContent=tut?'Обучение':LAYOUTS[cur].name+' · пасьянс';
+  $('#sub').textContent=tut?'Обучение':(mode.level?'Уровень '+mode.level+' · '+STEPS[mode.level-1].n:LAYOUTS[cur].name+' · пасьянс');
   if(tut)tutButtons();
   else{
     $('#b-new').disabled=false;
@@ -816,13 +937,14 @@ function hideNotice(){clearTimeout(noticeTimer);$('#notice').hidden=true}
 
 var TUT_ASSIGN={'0,0,0':27,'2,0,0':31,'4,0,0':18,'6,0,0':27,'0,2,0':31,'2,2,0':18,'4,2,0':4,'6,2,0':4,'2,0,1':13,'4,0,1':13};
 
-function startGame(id,assignMap){
-  cur=id;
+function startGame(id,assignMap,opts){
+  opts=opts||{};cur=id;mode={level:opts.level||0};
   var L=LAYOUTS[id],P=layoutPos(L),assign;
   if(assignMap){assign=new Map();Object.keys(assignMap).forEach(function(k){assign.set(k,assignMap[k])})}
   else{
-    var pairs=[];
-    for(var i=0;i<P.length/2;i++)pairs.push(i%TYPE_COUNT);
+    var types=Math.max(1,Math.min(TYPE_COUNT,opts.types||TYPE_COUNT)),pairs=[];
+    var pool=shuffleArr(Array.from({length:TYPE_COUNT},function(_,k){return k})).slice(0,types);
+    for(var i=0;i<P.length/2;i++)pairs.push(pool[i%types]);
     assign=deal(P,pairs);
   }
   tiles=new Map();
@@ -903,8 +1025,19 @@ function shuffleTiles(){
 }
 function win(){
   finished=true;stopTimer();clearSave();
-  var secs=Math.round(elapsed()/1000),best=getBest(cur),rec=false;
-  if(best==null||secs<best){setBest(cur,secs);rec=true}
+  var secs=Math.round(elapsed()/1000),best=null,rec=false,info=null;
+  if(mode.level){
+    var n=mode.level,par=layoutPos(LAYOUTS[cur]).length*4.5;
+    var stars=secs<=par?3:(secs<=par*1.8?2:1);
+    var camp=loadCamp(),old=camp[n];
+    best=old?old.t:null;rec=!old||secs<old.t;
+    camp[n]={s:Math.max(old?old.s:0,stars),t:old?Math.min(old.t,secs):secs};
+    saveCamp(camp);
+    info={level:n,stars:stars,first:!old,next:n<LEVELS.length?n+1:0};
+  }else{
+    best=getBest(cur);
+    if(best==null||secs<best){setBest(cur,secs);rec=true}
+  }
   play('win');
   var count=RM?0:6;
   for(var i=0;i<count;i++){
@@ -913,7 +1046,7 @@ function win(){
     },i*140)})(i);
   }
   hud();
-  setTimeout(function(){openSheet(winHTML(secs,rec,best),false)},RM?150:950);
+  setTimeout(function(){openSheet(winHTML(secs,rec,best,info),false)},RM?150:950);
   kick();
 }
 
@@ -925,7 +1058,7 @@ var TUT=[
   {text:'Теперь освободились крайние кости. Снимите пару «Восток».',spot:['0,0,0','6,0,0'],allow:['0,0,0','6,0,0'],until:'removed'},
   {text:'Не видите ход? Нажмите «Подсказка»: она покажет пару, которую можно снять.',spotBtn:['b-hint'],enableBtn:['b-hint'],until:'hint'},
   {text:'«Отмена» возвращает ход, «Смешать» переставляет кости, когда ходов не осталось. Партия остаётся решаемой.',spotBtn:['b-undo','b-shuffle'],next:'Далее'},
-  {text:'Готово! Партия сохраняется сама: можно закрыть страницу и вернуться. Начнём с малой раскладки.',next:'Играть'}
+  {text:'Готово! Партия сохраняется сама: можно закрыть страницу и вернуться. Начнём строить наш городок.',next:'Играть'}
 ];
 function tutButtons(){
   var st=TUT[tut.i],en=st.enableBtn||[];
@@ -973,7 +1106,7 @@ function tutFinish(){
   $('#coach').hidden=true;
   ['b-new','b-hint','b-undo','b-shuffle'].forEach(function(id){$('#'+id).classList.remove('spot')});
   prefs.tutorialDone=true;savePrefs();
-  if(!(snap&&restoreData(snap)))startGame('small');
+  if(!(snap&&restoreData(snap)))startNextLevel();
   kick();
 }
 $('#coach-next').addEventListener('click',tutNext);
@@ -1006,16 +1139,374 @@ function loadSlot(){
   if(restoreData(d)){saveGame();showNotice('Партия загружена',false,2400)}
   else showNotice('Сохранение повреждено',false,3000);
 }
-function newHTML(){
+function freeHTML(){
   var rows=ORDER.map(function(id){
     var L=LAYOUTS[id],b=getBest(id),n=layoutPos(L).length;
     return '<button class="opt" type="button" data-layout="'+id+'" aria-pressed="'+(id===cur)+'"><span><b>'+L.name+'</b><small>'+n+' костей · '+L.note+'</small></span><span class="opt-best"><small>Рекорд</small>'+(b==null?'—':fmt(b))+'</span></button>';
   }).join('');
-  return '<h2 id="sheet-title">Новая партия</h2><p class="lead">Выберите раскладку. Каждая раздача решаема.</p><div class="opts">'+rows+'</div>'+slotHTML()+'<div class="sheet-actions"><button class="pill ghost" type="button" data-close>Закрыть</button></div>';
+  return '<p class="lead" style="margin:12px 0 0">Свободная игра: все виды костей. Каждая раздача решаема.</p><div class="opts">'+rows+'</div>';
 }
-function winHTML(secs,rec,best){
-  var line=rec?'<p class="record">Новый рекорд раскладки «'+LAYOUTS[cur].name+'»</p>':(best!=null?'<p class="lead">Ваш рекорд: '+fmt(best)+'</p>':'');
-  return '<div class="seal big" aria-hidden="true">胡</div><h2 id="sheet-title">Победа!</h2><p class="lead">Все кости убраны за '+fmt(secs)+'.</p>'+line+'<div class="sheet-actions"><button class="pill" type="button" data-layout="'+cur+'">Ещё раз</button><button class="pill ghost" type="button" data-open="new">Другая раскладка</button></div>';
+/* ---------- сцена городка ---------- */
+var CHAPTERS=['Дом','Двор','Улица','Центр города'];
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function sR(x,y,w,h,f,e){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(e?' '+e:'')+'/>'}
+function sC(x,y,r,f,e){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(e?' '+e:'')+'/>'}
+function sE(x,y,rx,ry,f,e){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"'+(e?' '+e:'')+'/>'}
+function sP(p,f,e){return '<polygon points="'+p+'" fill="'+f+'"'+(e?' '+e:'')+'/>'}
+function sL(d,c,w,e){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(e?' '+e:'')+'/>'}
+function sT(x,y,t,sz,f){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="700" fill="'+f+'" font-family="Inter,Arial,sans-serif">'+t+'</text>'}
+function fence(x0,x1){
+  var o=sR(x0,392,x1-x0,3,'#e8edf0')+sR(x0,401,x1-x0,3,'#e8edf0');
+  for(var x=x0;x<x1;x+=11)o+=sR(x,384,7,22,'#fff','rx="2" stroke="#d5dce1"');
+  return o;
+}
+function win2(x){return sR(x,312,40,34,'#cfeaf6','stroke="#fff" stroke-width="4"')+sL('M'+(x+20)+' 312V346M'+x+' 329H'+(x+40),'#fff',3)}
+function flowers(){
+  var xs=[262,278,294,310,326,374,390,406,422,438],cs=['#ff6b81','#ffd166','#c77dff','#ff9f43','#ff6b81'],o='';
+  xs.forEach(function(x,i){o+=sL('M'+x+' 388V374','#3d9a4e',2)+sC(x,371,6,cs[i%5])+sC(x,371,2.2,'#ffe27a')});
+  return o;
+}
+function lamps(){
+  var o='';
+  [205,545,830].forEach(function(x){o+=sR(x-2,404,4,44,'#4a5560')+sC(x,402,18,'#ffe27a','opacity=".22"')+sC(x,402,8,'#ffe27a')+sR(x-6,394,12,4,'#4a5560')});
+  return o;
+}
+function bunting(){
+  var o='',cs=['#e0463a','#f2b632','#2d6fa8','#4fa862'],segs=[[205,545],[545,830]];
+  segs.forEach(function(sg){
+    var x0=sg[0],x1=sg[1],mx=(x0+x1)/2;
+    o+=sL('M'+x0+' 410Q'+mx+' 462 '+x1+' 410','#5a4a3a',2);
+    for(var i=1;i<9;i++){
+      var t=i/9,x=x0+(x1-x0)*t,y=410+104*t*(1-t);
+      o+=sP((x-7)+','+y+' '+(x+7)+','+y+' '+x+','+(y+15),cs[i%4]);
+    }
+  });
+  return o;
+}
+function fireworks(){
+  var o='',bs=[[300,96,'#ffb703'],[520,66,'#ff5d8f'],[720,118,'#4cc9f0'],[880,200,'#ffd166']];
+  bs.forEach(function(b){
+    for(var a=0;a<360;a+=30){
+      var r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);
+      o+=sL('M'+(b[0]+c*14)+' '+(b[1]+sn*14)+'L'+(b[0]+c*36)+' '+(b[1]+sn*36),b[2],3);
+    }
+    o+=sC(b[0],b[1],4,'#fff');
+  });
+  return o;
+}
+function bakeryAwning(){
+  var o=sR(676,322,104,14,'#fff');
+  for(var i=0;i<8;i+=2)o+=sR(676+i*13,322,13,14,'#d9534f');
+  return o;
+}
+var STEPS=[
+  {n:'Фундамент',z:10,s:function(){return sR(240,388,220,16,'#9aa0a6','rx="3"')+sR(240,388,220,4,'#bcc2c8')}},
+  {n:'Стены',z:11,s:function(){return sR(250,290,200,98,'#f6e7c8')+sR(250,376,200,12,'#ead7ae')}},
+  {n:'Крыша',z:12,colors:['#c0392b','#2f8f83','#8d5a3b'],s:function(c){return sP('230,294 350,204 470,294',c)+sP('230,294 350,204 470,294','none','stroke="rgba(0,0,0,.2)" stroke-width="4" stroke-linejoin="round"')+sL('M246 292L350 214L454 292','rgba(255,255,255,.28)',3)}},
+  {n:'Дверь',z:13,colors:['#8a5a36','#2d6fa8','#b03a48'],s:function(c){return sR(334,338,32,50,c,'rx="3"')+sC(359,364,2.6,'#f4d35e')}},
+  {n:'Окна',z:13.1,s:function(){return win2(268)+win2(392)}},
+  {n:'Труба',z:11.5,s:function(){return sR(404,226,20,44,'#a65e45')+sR(400,222,28,8,'#8f4f3a')+sC(414,206,8,'#fff','opacity=".85"')+sC(426,190,10,'#fff','opacity=".75"')+sC(440,170,12,'#fff','opacity=".6"')}},
+  {n:'Дорожка',z:14.2,s:function(){return sE(350,410,22,6,'#d3cab6')+sE(346,426,24,6,'#d3cab6')+sE(352,441,27,6,'#d3cab6')}},
+  {n:'Забор',z:14,s:function(){return fence(148,238)+fence(462,540)}},
+  {n:'Клумбы',z:14.5,s:flowers},
+  {n:'Дерево',z:9,s:function(){return sR(96,318,18,86,'#7a4f2b')+sC(105,296,46,'#4fa862')+sC(70,322,30,'#4fa862')+sC(142,320,32,'#5bb86c')+sC(106,268,28,'#5bb86c')+sC(90,300,4,'#e0463a')+sC(124,312,4,'#e0463a')+sC(108,284,4,'#e0463a')}},
+  {n:'Качели',z:15,s:function(){return sL('M572 400L592 330L612 400','#7a5a3a',5)+sL('M622 400L642 330L662 400','#7a5a3a',5)+sR(586,326,62,7,'#7a5a3a','rx="3"')+sL('M606 333V380','#5a4632',2)+sL('M628 333V380','#5a4632',2)+sR(598,380,38,6,'#e0a43a','rx="2"')}},
+  {n:'Будка с собакой',z:8.5,s:function(){return sR(488,380,42,22,'#b97a4a')+sP('483,382 509,362 535,382','#8f5a35')+sC(509,392,7,'#3b2a1e')+sE(556,394,13,8,'#d9a066')+sC(568,385,7.5,'#d9a066')+sP('564,381 568,370 572,382','#b77f46')+sL('M543 390Q536 382 540 376','#d9a066',3)+sC(570,384,1.3,'#222')}},
+  {n:'Дорога',z:5,s:function(){return sR(0,448,1000,60,'#5d636d')+sR(0,448,1000,5,'#7b828d')+sL('M0 482H1000','#f3e6a1',4,'stroke-dasharray="30 20"')}},
+  {n:'Фонари',z:17,s:lamps},
+  {n:'Булочная',z:15,s:function(){return sR(682,330,92,70,'#f3d2a4')+sR(680,326,96,6,'#a9743f')+bakeryAwning()+sR(716,358,24,42,'#8a5a36','rx="2"')+sC(734,380,1.8,'#f4d35e')+sR(690,346,20,24,'#cfeaf6','stroke="#fff" stroke-width="3"')+sR(703,296,58,22,'#7a4f2b','rx="4"')+sT(732,312,'Хлеб',13,'#fff')}},
+  {n:'Школа',z:15,s:function(){return sR(797,322,136,78,'#e9b872')+sP('790,324 865,284 940,324','#9a5a3a')+sR(810,340,24,24,'#cfeaf6','stroke="#fff" stroke-width="3"')+sR(899,340,24,24,'#cfeaf6','stroke="#fff" stroke-width="3"')+sR(849,352,32,48,'#6b4a2b','rx="3"')+sR(838,330,54,14,'#fff','rx="3"')+sT(865,341,'ШКОЛА',10,'#7a4f2b')+sL('M865 284V246','#6b6b6b',3)+sP('866,246 894,254 866,262','#d9534f')+sR(842,396,46,4,'#c9b38c')}},
+  {n:'Остановка',z:15,s:function(){return sR(950,352,4,48,'#5b6772')+sR(990,352,4,48,'#5b6772')+sR(944,344,56,8,'#2d6fa8','rx="3"')+sR(956,386,32,5,'#8a5a36')+sL('M972 338V344','#5b6772',3)+sC(972,328,10,'#2d6fa8')+sT(972,332,'А',11,'#fff')}},
+  {n:'Машина',z:19,colors:['#e0463a','#2d6fa8','#f2b632'],s:function(c){return sR(380,458,110,22,c,'rx="9"')+sP('400,458 416,438 462,438 476,458',c)+sP('408,456 418,442 438,442 438,456','#cfeaf6')+sP('444,456 444,442 458,442 468,456','#cfeaf6')+sR(484,464,6,6,'#ffe27a','rx="2"')+sC(406,482,10,'#2b2f36')+sC(464,482,10,'#2b2f36')+sC(406,482,4,'#aab3bd')+sC(464,482,4,'#aab3bd')}},
+  {n:'Фонтан',z:16,s:function(){return sE(735,430,44,11,'#8fa6b8')+sE(735,427,38,8,'#bfe6f5')+sR(731,402,8,26,'#9fb2c2')+sE(735,402,18,5,'#9fb2c2')+sL('M735 402Q722 380 712 398','#9fd8f0',3)+sL('M735 402Q748 380 758 398','#9fd8f0',3)+sL('M735 402V376','#9fd8f0',3)+sC(735,372,3,'#cfeaf6')}},
+  {n:'Ратуша',z:3,s:function(){return sR(612,206,40,66,'#dcc79c')+sP('606,208 632,184 658,208','#6f7f9c')+sR(585,270,95,92,'#e9d8b4')+sP('575,272 632,226 690,272','#6f7f9c')+sC(632,238,12,'#fff','stroke="#7a6a4a" stroke-width="2"')+sL('M632 238V230M632 238H638','#4a3a2a',2)+sR(596,296,16,22,'#cfeaf6')+sR(652,296,16,22,'#cfeaf6')+sR(622,330,20,32,'#7a4f2b','rx="2"')}},
+  {n:'Кусты',z:4,s:function(){return sC(560,360,20,'#4fa862')+sC(580,366,16,'#3f9455')+sC(700,362,22,'#4fa862')+sC(724,368,16,'#3f9455')+sC(540,370,15,'#5bb86c')}},
+  {n:'Гирлянда',z:18,s:bunting},
+  {n:'Скамейки',z:16.5,s:function(){return sR(655,420,26,3,'#8a5a36')+sR(655,428,26,4,'#8a5a36')+sR(657,432,3,8,'#6a4528')+sR(677,432,3,8,'#6a4528')+sR(768,420,26,3,'#8a5a36')+sR(768,428,26,4,'#8a5a36')+sR(770,432,3,8,'#6a4528')+sR(790,432,3,8,'#6a4528')}},
+  {n:'Салют',z:2,s:fireworks}
+];
+function sceneBase(sign){
+  var o='<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ee"/><stop offset="1" stop-color="#eaf7fb"/></linearGradient></defs>';
+  o+=sR(0,0,1000,520,'url(#skyg)');
+  o+=sC(900,78,56,'#ffe27a','opacity=".28"')+sC(900,78,36,'#ffe27a');
+  o+=sE(170,84,52,16,'#fff','opacity=".9"')+sE(205,76,34,14,'#fff','opacity=".9"')+sE(520,60,60,16,'#fff','opacity=".85"')+sE(555,52,36,13,'#fff','opacity=".85"')+sE(760,130,44,12,'#fff','opacity=".8"');
+  o+='<path d="M0 340Q180 250 380 322T760 300T1000 330V420H0Z" fill="#a5d8ac"/>';
+  o+='<path d="M0 372Q220 320 460 366T1000 350V430H0Z" fill="#8ccb95"/>';
+  o+=sR(0,392,1000,130,'#7fcf7a')+sR(0,392,1000,6,'#6bbd68');
+  if(sign)o+=sR(112,372,6,32,'#7a4f2b')+sR(84,350,64,26,'#c9965a','rx="4"')+sT(116,368,'Участок',11,'#4a2f17');
+  return o;
+}
+function sceneSVG(camp,hi){
+  var picks=camp.p||{},list=[];
+  STEPS.forEach(function(st,i){if(camp[i+1])list.push({st:st,i:i})});
+  list.sort(function(a,b){return a.st.z-b.st.z});
+  var body=list.map(function(o){
+    var c=o.st.colors?o.st.colors[picks[o.i+1]||0]:undefined,g=o.st.s(c);
+    return hi===o.i+1?'<g class="pop">'+g+'</g>':'<g>'+g+'</g>';
+  }).join('');
+  return '<svg class="scene" viewBox="0 0 1000 520" role="img" aria-label="Наш городок: построено '+list.length+' из '+STEPS.length+'">'+sceneBase(!camp[1])+body+'</svg>';
+}
+function doneCount(c){var n=0;for(var i=1;i<=LEVELS.length;i++)if(c[i])n++;return n}
+function nextLevel(c){for(var i=1;i<=LEVELS.length;i++)if(!c[i])return i;return 0}
+var helloOpen=true,pendingStory='';
+function story(t){if(helloOpen)pendingStory=t;else showNotice(t,false,6200)}
+function launchLevelNow(n){
+  var l=LEVELS[n-1];
+  startGame(l.layout,null,{level:n,types:l.types});
+  story(l.who+': «'+l.say+'»');
+}
+function startNextLevel(){
+  var n=nextLevel(loadCamp());
+  if(n)launchLevelNow(n);else startGame('classic');
+}
+function launchLevel(n){
+  if(!LEVELS[n-1])return;
+  wasRunning=false;$('#scrim').hidden=true;
+  launchLevelNow(n);
+}
+function starsStr(n){return '★★★'.slice(0,n)+'<i>'+'★★★'.slice(n)+'</i>'}
+
+/* ---------- вкладки меню ---------- */
+function tabsHTML(){
+  return '<div class="tabs" role="tablist">'+[['city','Город'],['levels','Уровни'],['free','Раскладки'],['custom','Свои']].map(function(t){
+    return '<button type="button" role="tab" class="tab" data-act="tab" data-v="'+t[0]+'" aria-selected="'+(menuTab===t[0])+'">'+t[1]+'</button>';
+  }).join('')+'</div>';
+}
+function cityHTML(){
+  var camp=loadCamp(),done=doneCount(camp),nx=nextLevel(camp),total=LEVELS.length;
+  var ci=Math.floor(((nx||total)-1)/6),pct=Math.round(done/total*100);
+  var say=nx?'<p class="city-say"><b>'+LEVELS[nx-1].who+':</b> «'+LEVELS[nx-1].say+'»</p>':'<p class="city-say"><b>Вся семья:</b> «Наш городок построен! Спасибо, что были с нами.»</p>';
+  var btn=nx?'<button class="pill" type="button" data-act="level" data-v="'+nx+'">Играть уровень '+nx+': '+STEPS[nx-1].n+'</button>':'<button class="pill" type="button" data-act="tab" data-v="free">Свободная игра</button>';
+  return '<p class="lead" style="margin:12px 0 0">Глава '+(ci+1)+'. '+CHAPTERS[ci]+'</p>'+sceneSVG(camp,0)+'<div class="prog" role="img" aria-label="Построено '+done+' из '+total+'"><i style="width:'+pct+'%"></i></div><p class="hint" style="margin:6px 0">Построено '+done+' из '+total+'</p>'+say+'<div class="sheet-actions">'+btn+'</div>';
+}
+function levelsHTML(){
+  var camp=loadCamp(),nx=nextLevel(camp),out='';
+  LEVELS.forEach(function(l,i){
+    var n=i+1,d=camp[n],open=n===1||!!camp[n-1],cnt=layoutPos(LAYOUTS[l.layout]).length;
+    if(i%6===0)out+='<p class="chap">Глава '+(i/6+1)+'. '+CHAPTERS[i/6]+'</p>';
+    out+='<button class="lvl'+(n===nx?' lvl-next':'')+'" type="button" data-act="level" data-v="'+n+'"'+(open?'':' disabled')+'><span class="lvl-n">'+n+'</span><b>'+STEPS[i].n+'</b><small>'+(open?cnt+' костей':'закрыт')+'</small><span class="stars" aria-label="Звёзд: '+(d?d.s:0)+' из 3">'+starsStr(d?d.s:0)+'</span></button>';
+  });
+  return '<div class="lvls">'+out+'</div>';
+}
+function customHTML(){
+  var list=customs.map(function(c){
+    var L=LAYOUTS[c.id],n=layoutPos(L).length,b=getBest(c.id);
+    var btns=delPending===c.id
+      ?'<button class="pill small" type="button" data-act="del-yes" data-v="'+c.id+'">Удалить</button><button class="pill ghost small" type="button" data-act="del-no">Нет</button>'
+      :'<button class="pill small" type="button" data-layout="'+c.id+'">Играть</button><button class="pill ghost small" type="button" data-act="edit" data-v="'+c.id+'">Изменить</button><button class="pill ghost small" type="button" data-act="del" data-v="'+c.id+'">Удалить</button>';
+    return '<div class="cust-row"><span><b>'+esc(c.name)+'</b><small>'+n+' костей · рекорд '+(b==null?'—':fmt(b))+'</small></span><span class="cust-btns">'+btns+'</span></div>';
+  }).join('');
+  return '<p class="lead" style="margin:12px 0 0">Нарисуйте свою раскладку и играйте на ней. Ею можно поделиться с семьёй через код.</p>'+(list?'<div class="cust">'+list+'</div>':'<p class="hint">Своих раскладок пока нет.</p>')+'<div class="sheet-actions"><button class="pill" type="button" data-act="new-custom">Создать раскладку</button></div>';
+}
+function newHTML(){
+  var body=menuTab==='levels'?levelsHTML():menuTab==='free'?freeHTML():menuTab==='custom'?customHTML():cityHTML();
+  return '<h2 id="sheet-title">Наш городок</h2>'+tabsHTML()+body+slotHTML()+'<div class="sheet-actions"><button class="pill ghost" type="button" data-close>Закрыть</button></div>';
+}
+function renderMenu(){$('#sheet').innerHTML=newHTML()}
+
+/* ---------- редактор своих раскладок ---------- */
+var COLS=12,ROWS=8,ZMAX=5,MAXT=144,customs=[];
+function edBlank(){
+  var c=[];
+  for(var z=0;z<ZMAX;z++){var r=[];for(var y=0;y<ROWS;y++)r.push(new Array(COLS).fill(false));c.push(r)}
+  return c;
+}
+function edPrune(c){
+  for(var z=1;z<ZMAX;z++)for(var r=0;r<ROWS;r++)for(var x=0;x<COLS;x++)if(c[z][r][x]&&!c[z-1][r][x])c[z][r][x]=false;
+}
+function edFromMap(map){
+  var c=edBlank();
+  if(!Array.isArray(map))return c;
+  map.slice(0,ZMAX).forEach(function(rows,z){
+    if(!Array.isArray(rows))return;
+    rows.slice(0,ROWS).forEach(function(row,r){
+      if(typeof row!=='string')return;
+      for(var x=0;x<Math.min(COLS,row.length);x++)if(row.charAt(x)==='X')c[z][r][x]=true;
+    });
+  });
+  edPrune(c);
+  return c;
+}
+function edMap(c){
+  var out=[];
+  for(var z=0;z<ZMAX;z++){
+    var rows=[],any=false;
+    for(var r=0;r<ROWS;r++){var t='';for(var x=0;x<COLS;x++){var on=c[z][r][x];if(on)any=true;t+=on?'X':'.'}rows.push(t)}
+    if(!any)break;
+    out.push(rows);
+  }
+  return out;
+}
+function edCount(c){var n=0;for(var z=0;z<ZMAX;z++)for(var r=0;r<ROWS;r++)for(var x=0;x<COLS;x++)if(c[z][r][x])n++;return n}
+function edLayerAny(z){return ed.c[z].some(function(row){return row.some(Boolean)})}
+function edCheck(c){
+  var n=edCount(c);
+  if(n<4)return {ok:false,msg:'Поставьте хотя бы 4 кости.'};
+  if(n%2)return {ok:false,msg:'Число костей должно быть чётным. Сейчас '+n+'.'};
+  if(n>MAXT)return {ok:false,msg:'Слишком много костей: '+n+' из '+MAXT+'.'};
+  var L={map:edMap(c)},P=layoutPos(L),pairs=[];
+  for(var i=0;i<P.length/2;i++)pairs.push(i%TYPE_COUNT);
+  deal(P,pairs);
+  if(!deal.lastOk)return {ok:false,msg:'Такую раскладку нельзя пройти: рядом нужны свободные кости. Добавьте кости по бокам или уберите узкие башни.'};
+  return {ok:true,msg:'Костей: '+n+'.'};
+}
+function registerCustom(it){LAYOUTS[it.id]={name:it.name,note:'Своя раскладка',map:it.map,custom:true}}
+function loadCustoms(){
+  try{
+    var v=JSON.parse(localStorage.getItem('jade-mahjong-custom')||'[]');
+    if(!Array.isArray(v))return;
+    v.forEach(function(it){
+      if(!it||typeof it.id!=='string'||!/^u[a-z0-9]+$/.test(it.id)||typeof it.name!=='string')return;
+      var c=edFromMap(it.map),m=edMap(c);
+      if(!m.length||edCount(c)%2)return;
+      var item={id:it.id,name:it.name.slice(0,24),map:m};
+      customs.push(item);registerCustom(item);
+    });
+  }catch(e){}
+}
+function saveCustoms(){try{localStorage.setItem('jade-mahjong-custom',JSON.stringify(customs));return true}catch(e){return false}}
+function edHTML(){
+  var layers='',cells='',z,r,x;
+  for(z=0;z<ZMAX;z++)layers+='<button class="ed-layer" type="button" data-act="ed-layer" data-v="'+z+'" aria-pressed="false">Слой '+(z+1)+'</button>';
+  for(r=0;r<ROWS;r++)for(x=0;x<COLS;x++)cells+='<button class="ed-cell" type="button" data-r="'+r+'" data-c="'+x+'" aria-label="Клетка '+(r+1)+'-'+(x+1)+'"></button>';
+  return '<h2 id="sheet-title">Своя раскладка</h2><p class="lead">Коснитесь клетки, чтобы поставить кость. Кость второго и выше слоя ставится только поверх нижней.</p>'
+    +'<input class="field" id="ed-name" type="text" maxlength="24" placeholder="Название" value="'+esc(ed.name)+'" aria-label="Название раскладки">'
+    +'<div class="ed-layers" role="group" aria-label="Слои">'+layers+'</div>'
+    +'<div class="ed-grid" id="ed-grid">'+cells+'</div>'
+    +'<p class="ed-status" id="ed-status" role="status"></p>'
+    +'<div class="sheet-actions"><button class="pill ghost small" type="button" data-act="ed-clear">Очистить</button><button class="pill ghost small" type="button" data-act="ed-back">Назад</button></div>'
+    +'<div class="sheet-actions" style="margin:10px 0 14px"><button class="pill" type="button" data-act="ed-save">Сохранить</button><button class="pill" type="button" data-act="ed-play">Сохранить и играть</button></div>'
+    +'<label class="lead" for="ed-code" style="display:block;margin:0 0 6px;text-align:left">Код раскладки (чтобы поделиться)</label>'
+    +'<textarea class="field" id="ed-code" rows="3" spellcheck="false" placeholder="Нажмите «Получить код» или вставьте чужой код"></textarea>'
+    +'<div class="sheet-actions"><button class="pill ghost small" type="button" data-act="ed-getcode">Получить код</button><button class="pill ghost small" type="button" data-act="ed-loadcode">Загрузить из кода</button></div>';
+}
+function edRefresh(){
+  while(ed.z>0&&!edLayerAny(ed.z-1))ed.z--;
+  var z=ed.z,cells=$('#ed-grid').children,r,x,k;
+  for(r=0;r<ROWS;r++)for(x=0;x<COLS;x++){
+    var el=cells[r*COLS+x],on=ed.c[z][r][x],h=0;
+    for(k=0;k<ZMAX;k++)if(ed.c[k][r][x])h++;
+    el.className='ed-cell'+(on?' on':(h?' under':''));
+    el.disabled=!(z===0||ed.c[z-1][r][x]);
+    el.textContent=h?String(h):'';
+  }
+  Array.prototype.forEach.call($('#sheet').querySelectorAll('.ed-layer'),function(b,i){
+    var n=0,rr,xx;
+    for(rr=0;rr<ROWS;rr++)for(xx=0;xx<COLS;xx++)if(ed.c[i][rr][xx])n++;
+    b.setAttribute('aria-pressed',String(i===z));
+    b.textContent='Слой '+(i+1)+(n?' · '+n:'');
+    b.disabled=i>0&&!edLayerAny(i-1);
+  });
+  var n2=edCount(ed.c),st=$('#ed-status'),cls='ed-status',txt;
+  if(ed.msg){txt=ed.msg.t;cls+=ed.msg.k?' '+ed.msg.k:''}
+  else if(n2%2){txt='Костей: '+n2+'. Нужно чётное число.';cls+=' bad'}
+  else txt='Костей: '+n2+(n2>MAXT?'. Слишком много.':'.');
+  st.className=cls;st.textContent=txt;
+}
+function edOpen(id){
+  var c=id&&LAYOUTS[id]?edFromMap(LAYOUTS[id].map):edBlank();
+  ed={id:id||null,c:c,z:0,name:id&&LAYOUTS[id]?LAYOUTS[id].name:'Моя раскладка '+(customs.length+1),msg:null};
+  openSheet(edHTML(),false);
+  edRefresh();
+}
+function edToggle(r,x){
+  var z=ed.z;
+  if(z>0&&!ed.c[z-1][r][x])return;
+  var v=!ed.c[z][r][x];
+  if(v&&edCount(ed.c)>=MAXT){ed.msg={t:'Больше '+MAXT+' костей поставить нельзя.',k:'bad'};edRefresh();return}
+  ed.c[z][r][x]=v;
+  if(!v)for(var k=z+1;k<ZMAX;k++)ed.c[k][r][x]=false;
+  ed.msg=null;edRefresh();
+}
+function edSave(play){
+  var chk=edCheck(ed.c);
+  if(!chk.ok){ed.msg={t:chk.msg,k:'bad'};edRefresh();return}
+  var id=ed.id||('u'+Date.now().toString(36)),nm=((ed.name||'').trim()||'Моя раскладка').slice(0,24);
+  var item={id:id,name:nm,map:edMap(ed.c)};
+  var i=customs.findIndex(function(x){return x.id===id});
+  if(i>=0)customs[i]=item;else customs.push(item);
+  registerCustom(item);ed.id=id;
+  var stored=saveCustoms();
+  if(play){wasRunning=false;$('#scrim').hidden=true;ed=null;startGame(id);return}
+  ed.msg={t:stored?'Сохранено: '+nm+'.':'Сохранено до закрытия страницы: браузер не разрешает хранить данные.',k:stored?'ok':'bad'};
+  edRefresh();
+}
+function edGetCode(){
+  var code='';
+  try{code=btoa(unescape(encodeURIComponent(JSON.stringify({n:ed.name,m:edMap(ed.c)}))))}catch(e){code=''}
+  var ta=$('#ed-code');ta.value=code;ta.select();
+  if(!code){ed.msg={t:'Не удалось получить код.',k:'bad'};edRefresh();return}
+  function done(ok){ed.msg={t:ok?'Код скопирован. Отправьте его близким.':'Код готов: выделите его и скопируйте.',k:ok?'ok':''};edRefresh()}
+  try{navigator.clipboard.writeText(code).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+}
+function edLoadCode(){
+  var raw=($('#ed-code').value||'').trim();
+  try{
+    var o=JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if(!o||!Array.isArray(o.m))throw 0;
+    var c=edFromMap(o.m);
+    if(!edCount(c))throw 0;
+    ed.c=c;ed.z=0;
+    if(typeof o.n==='string')ed.name=o.n.slice(0,24);
+    $('#ed-name').value=ed.name;
+    ed.msg={t:'Код загружен. Проверьте раскладку и сохраните.',k:'ok'};
+  }catch(e){ed.msg={t:'Код не подходит. Проверьте, что он скопирован целиком.',k:'bad'}}
+  edRefresh();
+}
+
+/* ---------- действия из окон ---------- */
+function doAct(a,v){
+  switch(a){
+    case 'tab':menuTab=v;delPending=null;renderMenu();break;
+    case 'menu':menuTab=v;delPending=null;openSheet(newHTML(),true);break;
+    case 'level':launchLevel(+v);break;
+    case 'new-custom':edOpen(null);break;
+    case 'edit':edOpen(v);break;
+    case 'del':delPending=v;renderMenu();break;
+    case 'del-no':delPending=null;renderMenu();break;
+    case 'del-yes':
+      customs=customs.filter(function(x){return x.id!==v});
+      if(cur!==v)delete LAYOUTS[v];
+      saveCustoms();
+      try{localStorage.removeItem('jade-mahjong-best-'+v)}catch(e){}
+      delPending=null;renderMenu();break;
+    case 'pick':{
+      var c=loadCamp(),n=lastWin[3].level;
+      c.p=c.p||{};c.p[n]=+v;saveCamp(c);
+      var sv=$('#sheet .scene');if(sv)sv.outerHTML=sceneSVG(c,n);
+      Array.prototype.forEach.call($('#sheet').querySelectorAll('.sw'),function(b,k){b.setAttribute('aria-pressed',String(k===+v))});
+      break}
+    case 'ed-layer':ed.z=+v;edRefresh();break;
+    case 'ed-clear':ed.c=edBlank();ed.z=0;ed.msg=null;edRefresh();break;
+    case 'ed-back':ed=null;menuTab='custom';openSheet(newHTML(),true);break;
+    case 'ed-save':edSave(false);break;
+    case 'ed-play':edSave(true);break;
+    case 'ed-getcode':edGetCode();break;
+    case 'ed-loadcode':edLoadCode();break;
+  }
+}
+
+/* ---------- победа ---------- */
+var lastWin=null;
+function winHTML(secs,rec,best,info){
+  lastWin=[secs,rec,best,info];
+  var nm=esc(LAYOUTS[cur]?LAYOUTS[cur].name:'');
+  var line=rec?(info?'<p class="record">Новый рекорд уровня</p>':'<p class="record">Новый рекорд раскладки «'+nm+'»</p>'):(best!=null?'<p class="lead">Ваш рекорд: '+fmt(best)+'</p>':'');
+  if(!info){
+    return '<div class="seal big" aria-hidden="true">胡</div><h2 id="sheet-title">Победа!</h2><p class="lead">Все кости убраны за '+fmt(secs)+'.</p>'+line+'<div class="sheet-actions"><button class="pill" type="button" data-layout="'+cur+'">Ещё раз</button><button class="pill ghost" type="button" data-open="new">Другая раскладка</button></div>';
+  }
+  var n=info.level,st=STEPS[n-1],camp=loadCamp(),picks=camp.p||{},sw='';
+  if(st.colors){
+    sw='<p class="lead" style="margin:10px 0 4px">Выберите цвет:</p><div class="swatches">'+st.colors.map(function(c,k){
+      return '<button class="sw" type="button" data-act="pick" data-v="'+k+'" style="background:'+c+'" aria-label="Цвет '+(k+1)+'" aria-pressed="'+((picks[n]||0)===k)+'"></button>';
+    }).join('')+'</div>';
+  }
+  var built=info.first?'Построено: <b>'+st.n+'</b>.':'Эту постройку вы уже возвели.';
+  var last=info.next?'':'<p class="lead">Это был последний уровень. Городок готов!</p>';
+  var nextBtn=info.next?'<button class="pill" type="button" data-act="level" data-v="'+info.next+'">Следующий уровень</button>':'';
+  return '<h2 id="sheet-title">Уровень '+n+' пройден!</h2><p class="stars" style="font-size:30px;margin:0 0 6px" aria-label="Звёзд: '+info.stars+' из 3">'+starsStr(info.stars)+'</p>'
+    +'<p class="lead" style="margin:0">Время '+fmt(secs)+'. '+built+'</p>'+line+last+sceneSVG(camp,info.first?n:0)+sw
+    +'<div class="sheet-actions" style="margin-top:12px">'+nextBtn+'<button class="pill ghost" type="button" data-act="menu" data-v="city">Город</button><button class="pill ghost" type="button" data-act="level" data-v="'+n+'">Ещё раз</button></div>';
 }
 function rulesHTML(){
   return '<h2 id="sheet-title">Как играть</h2><ul class="rules"><li>Убирайте пары одинаковых костей, пока стол не опустеет.</li><li>Кость можно взять, если на ней ничего не лежит и слева или справа от неё свободно.</li><li>Светлые кости свободны, тёмные заблокированы. Коснитесь кости, затем такой же.</li><li>Если ходов не осталось, нажмите «Смешать»: кости переставятся, и партию снова можно пройти.</li><li>Партия и рекорды хранятся в этом браузере, поэтому после перезагрузки страницы игра продолжится.</li></ul><div class="sheet-actions"><button class="pill ghost" type="button" data-tutorial>Пройти обучение</button><button class="pill" type="button" data-close>Понятно</button></div>';
@@ -1037,6 +1528,10 @@ $('#scrim').addEventListener('click',function(e){
   var t=e.target;
   var lay=t.closest&&t.closest('[data-layout]');
   if(lay){wasRunning=false;$('#scrim').hidden=true;startGame(lay.getAttribute('data-layout'));return}
+  var cell=t.closest&&t.closest('.ed-cell');
+  if(cell&&ed){edToggle(+cell.getAttribute('data-r'),+cell.getAttribute('data-c'));return}
+  var act=t.closest&&t.closest('[data-act]');
+  if(act){doAct(act.getAttribute('data-act'),act.getAttribute('data-v'));return}
   if(t.closest&&t.closest('[data-save]')){saveSlot();return}
   if(t.closest&&t.closest('[data-load]')){loadSlot();return}
   if(t.closest&&t.closest('[data-open]')){openSheet(newHTML(),true);return}
@@ -1044,8 +1539,11 @@ $('#scrim').addEventListener('click',function(e){
   if(t.closest&&t.closest('[data-close]')){closeSheet();return}
   if(t===$('#scrim')&&dismissible)closeSheet();
 });
+$('#sheet').addEventListener('input',function(e){if(ed&&e.target&&e.target.id==='ed-name')ed.name=e.target.value});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&dismissible)closeSheet();
+  var tg=e.target&&e.target.tagName;
+  if(tg==='INPUT'||tg==='TEXTAREA')return;
   if((e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)toggleFs();
 });
 
@@ -1086,7 +1584,7 @@ if(window.ResizeObserver)new ResizeObserver(onResize).observe(wrap);
 else window.addEventListener('resize',onResize);
 
 /* ---------- start ---------- */
-loadPrefs();updateAudioUi();
+loadPrefs();updateAudioUi();loadCustoms();
 (function boot(){
   var sv=loadSave();
   if(sv&&restoreData(sv)){
@@ -1094,8 +1592,23 @@ loadPrefs();updateAudioUi();
   }else if(!prefs.tutorialDone){
     startTutorial();
   }else{
-    startGame('classic');
+    startNextLevel();
   }
+})();
+(function(){
+  var h=$('#hello'),done=false;
+  var d=doneCount(loadCamp());
+  if(d)$('#hello-sub').textContent=d>=LEVELS.length?'Наш городок построен. Сыграем ещё?':'Построено '+d+' из '+LEVELS.length+'. Продолжим?';
+  function close(){
+    if(done)return;
+    done=true;helloOpen=false;h.classList.add('out');
+    setTimeout(function(){h.hidden=true},650);
+    if(pendingStory){showNotice(pendingStory,false,6200);pendingStory=''}
+  }
+  $('#hello-go').addEventListener('click',close);
+  h.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(!done&&(e.key==='Enter'||e.key===' '||e.key==='Escape'))close()});
+  setTimeout(close,5500);
 })();
 try{
   if(document.fonts&&document.fonts.load){
